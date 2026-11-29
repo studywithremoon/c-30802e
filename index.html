@@ -97,6 +97,32 @@ h1{font-size:31px}.portrait{max-width:230px}
 form{grid-template-columns:1fr;padding:22px}
 section{padding:54px 0}.h h2,.about h2{font-size:26px}
 }
+
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:0 10px 24px #c8a15a55}50%{box-shadow:0 10px 38px #c8a15aaa}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+.hero .wrap>div:first-child>*{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .wrap>div:first-child>:nth-child(1){animation-delay:.1s}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.25s}
+.hero .wrap>div:first-child>:nth-child(3){animation-delay:.4s}
+.hero .wrap>div:first-child>:nth-child(4){animation-delay:.55s}
+.hero .portrait{position:relative;opacity:0;animation:pop 1s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .portrait:before{content:"";position:absolute;inset:-14px;border-radius:260px 260px 40px 40px;border:1.5px dashed #c8a15a88;animation:spin 40s linear infinite}
+.hero .portrait b{animation:flo 5s ease-in-out infinite;display:inline-block}
+.hero .btn:not(.line){animation:glow 3s ease-in-out infinite}
+header{transition:box-shadow .3s}header.sc{box-shadow:0 8px 24px #0006}
+.btn{transition:transform .25s,filter .25s}.btn:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.08)}
+.card .ic{transition:transform .4s}.card:hover .ic{transform:rotate(-10deg) scale(1.12)}
+.case{transition:.3s}.case:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0f1e2b1a}
+.pair div{transition:flex .4s}.q{transition:transform .25s}.q:hover{transform:translateX(-6px)}
+.strip .grid4{animation:up .9s .7s both}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.wa{animation:flo 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .wrap>div:first-child>*,.hero .portrait,.strip .grid4{opacity:1!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -208,5 +234,19 @@ t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on')}}
 function v(i){return document.getElementById(i).value}
 function send(k){var m=k=='b'?'طلب حجز%0Aالاسم: '+v('bn')+'%0Aالموبايل: '+v('bp')+'%0Aالخدمة: '+v('bs')+'%0Aاليوم: '+v('bd')+'%0Aالفترة: '+v('bt'):'متابعة بعد علاج%0Aالاسم: '+v('fn')+'%0Aالموبايل: '+v('fp')+'%0Aالعلاج: '+v('ft')+'%0Aالحالة: '+v('fs')+'%0Aملاحظات: '+v('fm');
 window.open('https://wa.me/'+PHONE+'?text='+m,'_blank')}
+</script>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var sel='.h,.card,.case,.q,.timeline li,.box,.steps>div,.cta-end,form,.tabs,.about .portrait,.about h2,.about p';
+var els=document.querySelectorAll(sel);
+els.forEach(function(e,i){e.classList.add('rv');var sib=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(sib%3)*0.12+'s')});
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+}else{els.forEach(function(e){e.classList.add('in')})}
+var h=document.querySelector('header');
+window.addEventListener('scroll',function(){h.classList.toggle('sc',window.scrollY>20)},{passive:true});
+})();
 </script>
 </body></html>
